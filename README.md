@@ -38,19 +38,19 @@ One device type, **Grid Intensity Monitor**, with these states:
 
 - Indigo 2022.1 or later (Server API 3.0, Python 3)
 - Internet access to `api.carbonintensity.org.uk` and `data.elexon.co.uk`
-- A GB postcode (the Carbon Intensity API covers England, Scotland and Wales)
+- Optionally, a GB postcode for regional data (the Carbon Intensity API covers England, Scotland and Wales)
 
 ## Install
 
 1. Download `GridIntensity.indigoPlugin.zip` from the [latest release](../../releases/latest) and unzip it
 2. Double-click `GridIntensity.indigoPlugin` to install it. Indigo installs `requests` from `requirements.txt` on first start
-3. Create a **Grid Intensity Monitor** device
+3. Create a **Grid Intensity Monitor** device and, for regional data, enter your outward postcode
 
 ## Device settings
 
 | Setting | Notes |
 | --- | --- |
-| Postcode | Outward code only, e.g. `SW1` or `M1`, not the full postcode |
+| Postcode | Outward code only, e.g. `SW1` or `M1`, not the full postcode. Blank by default; leave it blank to use national data |
 | Update frequency | 5, 10, 15, 30 or 60 minutes (default 15). Intensity data changes every 30 minutes |
 | Enable forecast data | Fetch the 48-hour forecast |
 | Enable generation mix | Fetch the fuel breakdown |

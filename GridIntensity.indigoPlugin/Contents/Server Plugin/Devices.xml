@@ -3,9 +3,9 @@
     <Device type="custom" id="gridIntensity">
         <Name>Grid Intensity Monitor</Name>
         <ConfigUI>
-            <Field id="postcode" type="textfield" defaultValue="NE3">
+            <Field id="postcode" type="textfield" defaultValue="">
                 <Label>Postcode (outward code only):</Label>
-                <Description>e.g. NE3, SW1, M1 (don't include full postcode)</Description>
+                <Description>e.g. SW1, M1, EH1 (not the full postcode). Leave blank for national data</Description>
             </Field>
             <Field id="updateFrequency" type="menu" defaultValue="900">
                 <Label>Update Frequency:</Label>

@@ -94,17 +94,19 @@ class Plugin(indigo.PluginBase):
     def update_device(self, dev):
         """Update device states with current grid intensity data"""
         try:
-            postcode          = str(dev.pluginProps.get("postcode", "NE3"))
+            postcode          = str(dev.pluginProps.get("postcode", "")).strip()
             enable_forecast   = dev.pluginProps.get("enableForecast", True)
             enable_generation = dev.pluginProps.get("enableGeneration", True)
             enable_elexon     = dev.pluginProps.get("enableElexon", True)
             
             dev.updateStateOnServer("elexonEnabled", value=enable_elexon)
             
-            # Try regional intensity data first, fall back to national if it fails
-            regional_data = self.get_regional_intensity(postcode)
+            # Regional data needs a postcode; with none set, use national data.
+            # If a postcode is set but the regional lookup fails, fall back to national.
+            regional_data = self.get_regional_intensity(postcode) if postcode else None
             if not regional_data:
-                log("Regional data unavailable, using national data", level="WARNING")
+                if postcode:
+                    log("Regional data unavailable, using national data", level="WARNING")
                 regional_data = self.get_national_intensity()
                 
             if regional_data:
@@ -118,7 +120,7 @@ class Plugin(indigo.PluginBase):
                     
             # Get forecast data if enabled
             if enable_forecast:
-                forecast_data = self.get_forecast_data(postcode)
+                forecast_data = self.get_forecast_data(postcode) if postcode else None
                 if not forecast_data:
                     forecast_data = self.get_national_forecast()
                 if forecast_data:
@@ -523,9 +525,11 @@ class Plugin(indigo.PluginBase):
                 return
                 
             dev      = self.devices[device_id]
-            postcode = str(dev.pluginProps.get("postcode", "NE3"))
+            postcode = str(dev.pluginProps.get("postcode", "")).strip()
             
-            forecast_data = self.get_forecast_data(postcode)
+            forecast_data = self.get_forecast_data(postcode) if postcode else None
+            if not forecast_data:
+                forecast_data = self.get_national_forecast()
             if forecast_data:
                 # Filter to requested hours
                 now        = datetime.now(timezone.utc)
