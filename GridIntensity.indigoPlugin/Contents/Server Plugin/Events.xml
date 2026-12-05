@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<Events>
+    <Event id="intensityBelowThreshold">
+        <n>Intensity Below Threshold</n>
+        <ConfigUI>
+            <Field id="deviceId" type="menu">
+                <Label>Device:</Label>
+                <List class="self" filter="" method="getDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field id="threshold" type="textfield" defaultValue="100">
+                <Label>Threshold (gCO2/kWh):</Label>
+            </Field>
+        </ConfigUI>
+    </Event>
+    <Event id="intensityAboveThreshold">
+        <n>Intensity Above Threshold</n>
+        <ConfigUI>
+            <Field id="deviceId" type="menu">
+                <Label>Device:</Label>
+                <List class="self" filter="" method="getDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field id="threshold" type="textfield" defaultValue="200">
+                <Label>Threshold (gCO2/kWh):</Label>
+            </Field>
+        </ConfigUI>
+    </Event>
+    <Event id="intensityIndexChanged">
+        <n>Intensity Index Changed</n>
+        <ConfigUI>
+            <Field id="deviceId" type="menu">
+                <Label>Device:</Label>
+                <List class="self" filter="" method="getDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field id="targetIndex" type="menu" defaultValue="any">
+                <Label>To Index:</Label>
+                <List>
+                    <Option value="any">Any Change</Option>
+                    <Option value="very low">Very Low</Option>
+                    <Option value="low">Low</Option>
+                    <Option value="moderate">Moderate</Option>
+                    <Option value="high">High</Option>
+                    <Option value="very high">Very High</Option>
+                </List>
+            </Field>
+        </ConfigUI>
+    </Event>
+    <Event id="priceBelowThreshold">
+        <n>Price Below Threshold</n>
+        <ConfigUI>
+            <Field id="deviceId" type="menu">
+                <Label>Device:</Label>
+                <List class="self" filter="" method="getDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field id="threshold" type="textfield" defaultValue="50">
+                <Label>Threshold (£/MWh):</Label>
+            </Field>
+        </ConfigUI>
+    </Event>
+    <Event id="renewablesAboveThreshold">
+        <n>Renewables Above Threshold</n>
+        <ConfigUI>
+            <Field id="deviceId" type="menu">
+                <Label>Device:</Label>
+                <List class="self" filter="" method="getDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field id="threshold" type="textfield" defaultValue="50">
+                <Label>Threshold (%):</Label>
+            </Field>
+        </ConfigUI>
+    </Event>
+</Events>

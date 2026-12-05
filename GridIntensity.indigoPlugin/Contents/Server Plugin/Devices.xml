@@ -1,0 +1,216 @@
+<?xml version="1.0"?>
+<Devices>
+    <Device type="custom" id="gridIntensity">
+        <Name>Grid Intensity Monitor</Name>
+        <ConfigUI>
+            <Field id="postcode" type="textfield" defaultValue="NE3">
+                <Label>Postcode (outward code only):</Label>
+                <Description>e.g. NE3, SW1, M1 (don't include full postcode)</Description>
+            </Field>
+            <Field id="updateFrequency" type="menu" defaultValue="900">
+                <Label>Update Frequency:</Label>
+                <List>
+                    <Option value="300">5 minutes</Option>
+                    <Option value="600">10 minutes</Option>
+                    <Option value="900">15 minutes</Option>
+                    <Option value="1800">30 minutes</Option>
+                    <Option value="3600">60 minutes</Option>
+                </List>
+            </Field>
+            <Field id="enableForecast" type="checkbox" defaultValue="true">
+                <Label>Enable Forecast Data:</Label>
+                <Description>Fetch and store forecast data for next 48 hours</Description>
+            </Field>
+            <Field id="enableGeneration" type="checkbox" defaultValue="true">
+                <Label>Enable Generation Mix:</Label>
+                <Description>Fetch current fuel generation breakdown</Description>
+            </Field>
+            <Field id="enableElexon" type="checkbox" defaultValue="true">
+                <Label>Enable Elexon Data:</Label>
+                <Description>Fetch price, demand, generation, and interconnector data (no API key required)</Description>
+            </Field>
+        </ConfigUI>
+        <States>
+            <!-- Current Intensity States -->
+            <State id="currentIntensity">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Current Intensity</TriggerLabel>
+                <ControlPageLabel>Current Intensity (gCO2/kWh)</ControlPageLabel>
+            </State>
+            <State id="currentIntensityIndex">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Current Intensity Index</TriggerLabel>
+                <ControlPageLabel>Intensity Index</ControlPageLabel>
+            </State>
+            <State id="currentRegion">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Region</TriggerLabel>
+                <ControlPageLabel>Region</ControlPageLabel>
+            </State>
+            
+            <!-- Generation Mix States (%) -->
+            <State id="currentBiomass">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Biomass %</TriggerLabel>
+                <ControlPageLabel>Biomass %</ControlPageLabel>
+            </State>
+            <State id="currentCoal">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Coal %</TriggerLabel>
+                <ControlPageLabel>Coal %</ControlPageLabel>
+            </State>
+            <State id="currentImports">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Imports %</TriggerLabel>
+                <ControlPageLabel>Imports %</ControlPageLabel>
+            </State>
+            <State id="currentGas">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Gas %</TriggerLabel>
+                <ControlPageLabel>Gas %</ControlPageLabel>
+            </State>
+            <State id="currentNuclear">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Nuclear %</TriggerLabel>
+                <ControlPageLabel>Nuclear %</ControlPageLabel>
+            </State>
+            <State id="currentOther">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Other %</TriggerLabel>
+                <ControlPageLabel>Other %</ControlPageLabel>
+            </State>
+            <State id="currentHydro">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Hydro %</TriggerLabel>
+                <ControlPageLabel>Hydro %</ControlPageLabel>
+            </State>
+            <State id="currentSolar">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Solar %</TriggerLabel>
+                <ControlPageLabel>Solar %</ControlPageLabel>
+            </State>
+            <State id="currentWind">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Wind %</TriggerLabel>
+                <ControlPageLabel>Wind %</ControlPageLabel>
+            </State>
+            <State id="currentRenewables">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Renewables %</TriggerLabel>
+                <ControlPageLabel>Renewables % (Solar+Wind+Hydro)</ControlPageLabel>
+            </State>
+            <State id="currentFossil">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Fossil Fuels %</TriggerLabel>
+                <ControlPageLabel>Fossil Fuels % (Gas+Coal)</ControlPageLabel>
+            </State>
+            
+            <!-- Elexon Data States -->
+            <State id="currentPrice">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Current Price</TriggerLabel>
+                <ControlPageLabel>Price (£/MWh)</ControlPageLabel>
+            </State>
+            <State id="currentDemand">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Current Demand</TriggerLabel>
+                <ControlPageLabel>Demand (GW)</ControlPageLabel>
+            </State>
+            <State id="currentGeneration">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Current Generation</TriggerLabel>
+                <ControlPageLabel>Generation (GW)</ControlPageLabel>
+            </State>
+            <State id="currentTransfers">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Current Transfers</TriggerLabel>
+                <ControlPageLabel>Net Transfers (GW)</ControlPageLabel>
+            </State>
+            
+            <!-- Individual Interconnectors (GW) -->
+            <State id="currentBelgium">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Belgium Interconnector</TriggerLabel>
+                <ControlPageLabel>Belgium (GW)</ControlPageLabel>
+            </State>
+            <State id="currentDenmark">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Denmark Interconnector</TriggerLabel>
+                <ControlPageLabel>Denmark (GW)</ControlPageLabel>
+            </State>
+            <State id="currentFrance">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>France Interconnector</TriggerLabel>
+                <ControlPageLabel>France (GW)</ControlPageLabel>
+            </State>
+            <State id="currentIreland">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Ireland Interconnector</TriggerLabel>
+                <ControlPageLabel>Ireland (GW)</ControlPageLabel>
+            </State>
+            <State id="currentNetherlands">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Netherlands Interconnector</TriggerLabel>
+                <ControlPageLabel>Netherlands (GW)</ControlPageLabel>
+            </State>
+            <State id="currentNorway">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Norway Interconnector</TriggerLabel>
+                <ControlPageLabel>Norway (GW)</ControlPageLabel>
+            </State>
+            
+            <!-- Storage States -->
+            <State id="currentPumpedStorage">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Pumped Storage</TriggerLabel>
+                <ControlPageLabel>Pumped Storage (GW)</ControlPageLabel>
+            </State>
+            <State id="currentBatteryStorage">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Battery Storage</TriggerLabel>
+                <ControlPageLabel>Battery Storage (GW)</ControlPageLabel>
+            </State>
+            
+            <!-- Forecast States -->
+            <State id="forecastNextLowIntensity">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Next Low Intensity Period</TriggerLabel>
+                <ControlPageLabel>Next Low Period</ControlPageLabel>
+            </State>
+            <State id="forecastData">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Forecast Data</TriggerLabel>
+                <ControlPageLabel>Forecast (48h)</ControlPageLabel>
+            </State>
+            
+            <!-- Average States (24h) -->
+            <State id="today24hAvgIntensity">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>24h Avg Intensity</TriggerLabel>
+                <ControlPageLabel>24h Avg Intensity</ControlPageLabel>
+            </State>
+            <State id="today24hAvgPrice">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>24h Avg Price</TriggerLabel>
+                <ControlPageLabel>24h Avg Price</ControlPageLabel>
+            </State>
+            <State id="today24hAvgDemand">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>24h Avg Demand</TriggerLabel>
+                <ControlPageLabel>24h Avg Demand</ControlPageLabel>
+            </State>
+            
+            <!-- System States -->
+            <State id="lastUpdate">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Update</TriggerLabel>
+                <ControlPageLabel>Last Update</ControlPageLabel>
+            </State>
+            <State id="elexonEnabled">
+                <ValueType>Boolean</ValueType>
+                <TriggerLabel>Elexon Data Enabled</TriggerLabel>
+                <ControlPageLabel>Elexon Enabled</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+</Devices>
