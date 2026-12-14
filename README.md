@@ -1,6 +1,6 @@
 # Grid Intensity - Indigo plugin
 
-> **This plugin has been replaced by [UK Power Grid](https://github.com/durosity/Indigo-UKPowerGrid).** UK Power Grid includes the same Grid Intensity Monitor device with identical state names. It fixes regional intensity (which always showed 0 here), the 48-hour forecast and the Elexon price, demand and interconnector data (which never populated), and adds power cut alerts. Grid Intensity won't receive further updates.
+> **This plugin has been replaced by [UK Gas & Power Grid](https://github.com/durosity/Indigo-UKGasPowerGrid).** UK Power Grid includes the same Grid Intensity Monitor device with identical state names. It fixes regional intensity (which always showed 0 here), the 48-hour forecast and the Elexon price, demand and interconnector data (which never populated), and adds power cut alerts. Grid Intensity won't receive further updates.
 
 Brings live GB electricity grid data into [Indigo](https://www.indigodomo.com): regional carbon intensity, the generation mix, forecasts, and Elexon price, demand and interconnector data. Use it to run appliances, EV charging or heating when the grid is cleanest or cheapest.
 
