@@ -44,6 +44,9 @@ class Plugin(indigo.PluginBase):
         
     def startup(self):
         log("Grid Intensity plugin starting up")
+        log("Grid Intensity has been replaced by UK Power Grid, which fixes regional intensity, the "
+            "48-hour forecast and Elexon data, and adds power cut alerts. Get it from "
+            "https://github.com/durosity/Indigo-UKPowerGrid", level="WARNING")
         self.update_frequency = int(self.pluginPrefs.get("updateFrequency", 900))
         
     def shutdown(self):

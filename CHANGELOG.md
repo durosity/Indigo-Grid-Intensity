@@ -2,6 +2,10 @@
 
 Versions follow the Indigo Plugin Store format (max 8 characters), e.g. `1.00.0`.
 
+## 1.00.2
+
+- Final release. Grid Intensity has been replaced by [UK Power Grid](https://github.com/durosity/Indigo-UKPowerGrid), which fixes regional intensity, the forecast and Elexon data, and adds power cut alerts. The plugin now logs a one-time notice at startup pointing to it.
+
 ## 1.00.1
 
 - The postcode field is now blank by default instead of a preset area
